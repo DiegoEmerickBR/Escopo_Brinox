@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Branding · Brinox & Coza · Proposta de Parceria em Marketing Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ec;
+    --gold: #c8a84b;
+    --gold-light: #e8d08a;
+    --gold-dim: #8a6e2a;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #2e2e2e;
+    --gray-muted: #666;
+    --gray-faint: #333;
+    --accent: #c8a84b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-links a {
+    display: block;
+    padding: 0 0.75rem;
+    height: 56px;
+    line-height: 56px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    color: var(--gray-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-right: 0.5px solid #1e1e1e;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a span { color: var(--gold-dim); margin-right: 4px; }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 7rem 2rem 5rem;
+    border-bottom: 0.5px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* SECTION NUMBER */
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gray-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* HEADINGS */
+  h1, h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    font-weight: 400;
+  }
+
+  h1 { font-size: clamp(3.5rem, 8vw, 7rem); color: var(--white); }
+  h2 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--white); margin-bottom: 2rem; }
+  h3 { font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 11px; }
+
+  p { color: #aaa; line-height: 1.75; margin-bottom: 1rem; max-width: 680px; }
+
+  /* CAPA */
+  #capa {
+    min-height: 100vh;
+    background: var(--black);
+    position: relative;
+    justify-content: flex-end;
+    padding-bottom: 5rem;
+    overflow: hidden;
+  }
+
+  .capa-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 30%, rgba(200,168,75,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,168,75,0.04) 0%, transparent 70%);
+  }
+
+  .capa-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .capa-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 2.5rem;
+  }
+
+  .capa-title em {
+    display: block;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .capa-sub {
+    font-size: 14px;
+    color: #666;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 3rem;
+    max-width: 100%;
+  }
+
+  .capa-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 0.5px solid #333;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    color: #666;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.15em;
+    color: #444;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 0.5px;
+    background: #333;
+  }
+
+  .anchor-phrase {
+    border-left: 2px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 3rem 0;
+    background: rgba(200,168,75,0.04);
+  }
+  .anchor-phrase p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin: 0;
+    max-width: 100%;
+    line-height: 1.1;
+  }
+  .anchor-phrase span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem 0;
+    opacity: 0.5;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 0.5px solid #333;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid #1e1e1e;
+    color: #999;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  td:first-child { color: var(--white); font-weight: 500; white-space: nowrap; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* TWO-COL GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    border: 0.5px solid #1e1e1e;
+    margin: 2rem 0;
+  }
+
+  .grid-cell {
+    padding: 2rem;
+    background: #0d0d0d;
+    border: 0.5px solid #1e1e1e;
+  }
+
+  /* TONE TABLE */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 2rem 0;
+  }
+  .tone-col {
+    padding: 1.5rem;
+    background: #0d0d0d;
+  }
+  .tone-col.allow { border-top: 2px solid var(--gold); }
+  .tone-col.avoid { border-top: 2px solid #333; }
+  .tone-col h3 { margin-bottom: 1rem; }
+  .tone-col.avoid h3 { color: #555; }
+  .tone-col ul { list-style: none; }
+  .tone-col ul li {
+    padding: 6px 0;
+    border-bottom: 0.5px solid #1a1a1a;
+    font-size: 13px;
+    color: #888;
+  }
+  .tone-col.allow ul li { color: #aaa; }
+
+  /* FRENTES */
+  .frentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    margin: 2rem 0;
+    border: 0.5px solid #1e1e1e;
+  }
+  .frente {
+    padding: 2rem;
+    background: #0d0d0d;
+    position: relative;
+  }
+  .frente-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: #1e1e1e;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .frente h3 { color: var(--gold); margin-bottom: 0.75rem; }
+  .frente p { font-size: 13px; margin: 0; max-width: 100%; }
+
+  /* EDITORIA / MARCA CARDS */
+  .editorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    margin: 2rem 0;
+    border: 0.5px solid #1e1e1e;
+  }
+  .editoria {
+    padding: 1.75rem 2rem;
+    background: #0d0d0d;
+    border: 0.5px solid #1e1e1e;
+  }
+  .editoria-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .editoria h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .editoria p { font-size: 13px; color: #666; margin: 0; max-width: 100%; }
+
+  /* PROXIMOS PASSOS / PERGUNTAS */
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    border: 0.5px solid #1e1e1e;
+    margin: 2rem 0;
+  }
+  .passo {
+    padding: 1.75rem 2rem;
+    background: #0d0d0d;
+    border: 0.5px solid #1e1e1e;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .passo-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #2a2a2a;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2rem;
+  }
+  .passo-content h3 { margin-bottom: 0.5rem; }
+  .passo-content p { font-size: 13px; color: #666; margin: 0; max-width: 100%; }
+
+  /* CONCLUSÃO */
+  #conclusao {
+    background: var(--black);
+    text-align: center;
+    min-height: 80vh;
+  }
+  .conclusao-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 16vw, 12rem);
+    color: #111;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 0;
+    user-select: none;
+  }
+  .conclusao-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .footer-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #333;
+    text-transform: uppercase;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid #1e1e1e;
+  }
+
+  /* DIVISÃO DE ESFORÇO */
+  .esforco-table { margin: 2rem 0; }
+  .esforco-item {
+    display: grid;
+    grid-template-columns: 200px 1fr 90px;
+    gap: 0;
+    border-bottom: 0.5px solid #1e1e1e;
+    padding: 1.5rem 0;
+    align-items: center;
+  }
+  .esforco-item:first-child { border-top: 0.5px solid #1e1e1e; }
+  .esforco-name {
+    font-weight: 500;
+    color: var(--white);
+    font-size: 14px;
+    padding-right: 2rem;
+  }
+  .esforco-desc { font-size: 13px; color: #777; line-height: 1.6; }
+  .esforco-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(200,168,75,0.03);
+  }
+  blockquote p {
+    font-style: italic;
+    color: #ccc;
+    font-size: 1.1rem;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  /* BULLET LIST */
+  .custom-list {
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+  .custom-list li {
+    padding: 8px 0 8px 1.5rem;
+    border-bottom: 0.5px solid #1a1a1a;
+    color: #999;
+    font-size: 14px;
+    position: relative;
+  }
+  .custom-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 12px;
+  }
+
+  /* OUT OF SCOPE PILLS */
+  .out-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.5rem 0 2rem;
+  }
+  .out-pill {
+    padding: 6px 14px;
+    border: 0.5px solid #2a2a2a;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: #555;
+    text-decoration: line-through;
+    text-decoration-color: #444;
+  }
+
+  /* NUMBERED QUESTION CARDS */
+  .perguntas { margin: 2rem 0; }
+  .pergunta {
+    border-bottom: 0.5px solid #1e1e1e;
+    padding: 1.75rem 0;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+  }
+  .pergunta:first-child { border-top: 0.5px solid #1e1e1e; }
+  .pergunta-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #2a2a2a;
+    line-height: 1;
+  }
+  .pergunta-content h3 { color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; text-transform: none; letter-spacing: 0; margin-bottom: 0.5rem; }
+  .pergunta-content p { font-size: 13px; color: #888; margin: 0; max-width: 100%; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.25rem 4rem; }
+    .tone-grid { grid-template-columns: 1fr; }
+    .patrocinio-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .esforco-item { grid-template-columns: 1fr; gap: 0.5rem; text-align: left; }
+    .esforco-pct { text-align: left; }
+    .pergunta { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Soul Branding · Brinox & Coza</span>
+  <ul class="nav-links">
+    <li><a href="#capa"><span>00</span>Start</a></li>
+    <li><a href="#sumario"><span>01</span>Sumário</a></li>
+    <li><a href="#contexto"><span>02</span>Contexto</a></li>
+    <li><a href="#escopo"><span>03</span>Escopo</a></li>
+    <li><a href="#canais"><span>04</span>Canais & Mídia</a></li>
+    <li><a href="#esforco"><span>05</span>Brinox & Coza</a></li>
+    <li><a href="#linkedin"><span>06</span>LinkedIn B2B</a></li>
+    <li><a href="#operacao"><span>07</span>Operação</a></li>
+    <li><a href="#perguntas"><span>08</span>Perguntas</a></li>
+    <li><a href="#proximos"><span>09</span>Próximos passos</a></li>
+  </ul>
+</nav>
+
+<!-- 00 CAPA -->
+<section id="capa">
+  <div class="capa-bg"></div>
+  <div class="container" style="position:relative;">
+    <span class="capa-eyebrow">Soul Branding · Proposta de parceria · 2026</span>
+    <div class="capa-title">
+      Parceria de<em>verdade.</em>
+    </div>
+    <p class="capa-sub">Brinox & Coza · Marketing digital integrado · Canais sociais e mídia paga</p>
+    <div class="capa-tags">
+      <span class="tag">Instagram</span>
+      <span class="tag">TikTok</span>
+      <span class="tag">YouTube</span>
+      <span class="tag">Google</span>
+      <span class="tag">LinkedIn</span>
+    </div>
+    <p style="max-width:560px; color:#666; font-size:14px; margin-bottom:2.5rem;">
+      Este documento consolida a proposta de prestação de serviços de marketing digital da Soul Branding para as marcas Brinox e Coza, organizando escopo, canais, divisão de esforço, oportunidades e pontos a alinhar antes da decisão final.
+    </p>
+    <div class="capa-tags" style="margin-bottom:3rem;">
+      <span class="tag">Modelo Boutique</span>
+      <span class="tag">6 e 12 meses</span>
+      <span class="tag">B2B Piloto</span>
+    </div>
+    <div class="anchor-phrase">
+      <span>Frase-âncora</span>
+      <p>Mais do que entregar peças, queremos ser parceiros de verdade, olho no olho, próximos e flexíveis.</p>
+    </div>
+    <div class="scroll-hint">Proposta comercial · 10 seções · 2026</div>
+  </div>
+</section>
+
+<!-- 01 SUMÁRIO -->
+<section id="sumario">
+  <div class="container">
+    <span class="sec-num">Seção 01 · Sumário executivo</span>
+    <h2>O que esta proposta precisa entregar.</h2>
+    <p>A Soul Branding apresenta aqui uma proposta de parceria em marketing digital para as marcas <strong style="color:var(--white)">Brinox</strong> e <strong style="color:var(--white)">Coza</strong>, cobrindo planejamento editorial, criação de conteúdo, gestão de mídia paga, community management e relatórios de performance, em dois formatos de contratação: 6 e 12 meses.</p>
+    <p>O momento é de transição: o cliente está encerrando o contrato com a agência anterior e busca um novo modelo de parceria, mais próximo, mais estável e mais alinhado ao ritmo real do dia a dia das marcas. Esta proposta foi construída para responder diretamente a essa necessidade.</p>
+    <div class="anchor-phrase">
+      <p>O contrato atual se encerra em 31 de julho. A decisão final está prevista para a segunda semana de agosto, após a triagem dos três finalistas na primeira semana do mês.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CONTEXTO -->
+<section id="contexto">
+  <div class="container">
+    <span class="sec-num">Seção 02 · Contexto e leitura do momento</span>
+    <h2>Por que esta concorrência existe agora.</h2>
+
+    <h3 style="margin-bottom:1rem;">2.1 — O gatilho da mudança</h3>
+    <p>O cliente está rompendo com a agência anterior, que se mudou para Porto Alegre e comunicou a mudança tardiamente. Mais do que a localização em si, a dor real foi a troca constante de equipe e a perda de interlocutores experientes: o time da agência anterior foi reduzido ao longo do tempo, e o relacionamento perdeu consistência.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">2.2 — O modelo que o cliente busca</h3>
+    <p>A Brinox não está procurando apenas um fornecedor de peças. Busca uma agência parceira de verdade, que não se esconda atrás de banco de horas rígido, que esteja geograficamente próxima e que entregue com flexibilidade real. A proposta da Soul Branding parte exatamente desse princípio: presença, proximidade e parceria genuína.</p>
+    <blockquote><p>"Uma agência parceira de verdade, sem distanciamento e com flexibilidade real." — Leitura do briefing do cliente</p></blockquote>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">2.3 — Linha do tempo da decisão</h3>
+    <table>
+      <thead><tr><th>Etapa</th><th>Prazo</th></tr></thead>
+      <tbody>
+        <tr><td>Fim do contrato atual</td><td>31 de julho</td></tr>
+        <tr><td>Envio de propostas</td><td>Até o fim deste mês</td></tr>
+        <tr><td>Filtragem dos 3 finalistas</td><td>Primeira semana de agosto</td></tr>
+        <tr><td>Decisão final</td><td>Segunda semana de agosto</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 03 ESCOPO -->
+<section id="escopo">
+  <div class="container">
+    <span class="sec-num">Seção 03 · Escopo de trabalho consolidado</span>
+    <h2>Escopo de trabalho consolidado.</h2>
+    <p>O projeto consiste na prestação de serviços de marketing digital para as marcas <strong style="color:var(--white)">Brinox</strong> e <strong style="color:var(--white)">Coza</strong>, com exclusão da marca Haus, que será descontinuada e incorporada à frente B2B da Brinox.</p>
+
+    <h3 style="margin-bottom:1rem; margin-top:1.5rem;">3.1 — Frentes incluídas</h3>
+    <div class="frentes">
+      <div class="frente">
+        <div class="frente-num">01</div>
+        <h3>Planejamento e gestão</h3>
+        <p>Planejamento editorial mensal alinhado ao calendário comercial e a tendências, organização de canais e reuniões de alinhamento.</p>
+      </div>
+      <div class="frente">
+        <div class="frente-num">02</div>
+        <h3>Criação de conteúdo</h3>
+        <p>Artes estáticas, motion, composições de vídeo, desdobramento de campanhas, landing pages e uso de IA para imagens e vídeos.</p>
+      </div>
+      <div class="frente">
+        <div class="frente-num">03</div>
+        <h3>Gestão de mídia paga</h3>
+        <p>Planejamento e monitoramento em Meta, TikTok, Google e YouTube, com foco em awareness, tráfego, engajamento e reconhecimento.</p>
+      </div>
+      <div class="frente">
+        <div class="frente-num">04</div>
+        <h3>CM e relatórios</h3>
+        <p>Monitoramento e respostas a interações, gestão de crises e relatórios mensais de performance.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">3.2 — Fora do escopo</h3>
+    <p>Para manter clareza sobre os limites da entrega, os seguintes itens não fazem parte desta proposta:</p>
+    <div class="out-pills">
+      <span class="out-pill">Produção audiovisual externa</span>
+      <span class="out-pill">Branding institucional</span>
+      <span class="out-pill">Campanhas 360</span>
+      <span class="out-pill">Impressos</span>
+      <span class="out-pill">Catálogos</span>
+      <span class="out-pill">Embalagens</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">3.3 — Formatos de contratação</h3>
+    <p>A proposta será apresentada em dois cenários, para que o cliente compare condições e flexibilidade de compromisso:</p>
+    <table>
+      <thead><tr><th>Formato</th><th>Lógica</th></tr></thead>
+      <tbody>
+        <tr><td>6 meses</td><td>Ciclo mais curto, ideal para validar a parceria antes de um compromisso maior.</td></tr>
+        <tr><td>12 meses</td><td>Ciclo anual, com condições comerciais mais vantajosas e planejamento de calendário completo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 CANAIS E MÍDIA -->
+<section id="canais">
+  <div class="container">
+    <span class="sec-num">Seção 04 · Canais e verba de mídia</span>
+    <h2>Canais e verba de mídia.</h2>
+
+    <h3 style="margin-bottom:1rem;">4.1 — Divisão de canais por marca</h3>
+    <table>
+      <thead><tr><th>Marca</th><th>Canais</th></tr></thead>
+      <tbody>
+        <tr><td>Brinox</td><td>Instagram, Facebook, TikTok, YouTube, Google e LinkedIn.</td></tr>
+        <tr><td>Coza</td><td>Instagram, Facebook, TikTok, YouTube e Google.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:#666;">A cotação do LinkedIn para a Brinox é apresentada separadamente, por se tratar de um projeto piloto focado em B2B digital, detalhado na Seção 06.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">4.2 — Verba de mídia paga</h3>
+    <div class="anchor-phrase">
+      <span>Verba total mensal informada</span>
+      <p>R$ 45.000,00</p>
+    </div>
+    <p>Valor somando Brinox e Coza, a ser distribuído entre Meta, TikTok, Google e YouTube. A divisão exata entre marcas e entre plataformas é um dos pontos a confirmar com o cliente, conforme a Seção 08.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">4.3 — Pinterest: descartado</h3>
+    <p>Embora constasse em discussões ou escopos anteriores, o cliente declarou explicitamente que considera o investimento em Pinterest pouco produtivo para o momento das marcas. A Soul Branding valida essa leitura e remove o canal da estratégia.</p>
+  </div>
+</section>
+
+<!-- 05 BRINOX E COZA -->
+<section id="esforco">
+  <div class="container">
+    <span class="sec-num">Seção 05 · Equilíbrio entre Brinox e Coza</span>
+    <h2>Onde a energia criativa se concentra.</h2>
+    <p>As duas marcas seguem ativas, mas com pesos diferentes. A Brinox é o motor comercial da conta, e a Coza mantém ritmo constante, com avanço mais comedido, refletindo as atuais retrações do mercado de plástico e o aumento de custos do setor.</p>
+
+    <div class="esforco-table">
+      <div class="esforco-item">
+        <div class="esforco-name">Brinox</div>
+        <div class="esforco-desc">Foco principal da conta. Concentra a maior parte da dedicação criativa, estratégica e de mídia, incluindo o piloto B2B no LinkedIn.</div>
+        <div class="esforco-pct">70%</div>
+      </div>
+      <div class="esforco-item">
+        <div class="esforco-name">Coza</div>
+        <div class="esforco-desc">Mantém presença e consistência nos canais, com ritmo ajustado ao momento do mercado de plástico.</div>
+        <div class="esforco-pct">30%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 LINKEDIN B2B -->
+<section id="linkedin">
+  <div class="container">
+    <span class="sec-num">Seção 06 · Piloto LinkedIn B2B, Brinox</span>
+    <h2>LinkedIn como ferramenta de performance B2B.</h2>
+
+    <h3 style="margin-bottom:1rem;">6.1 — O problema que o Instagram não resolve</h3>
+    <p>Nas feiras recentes da Brinox, campanhas geolocalizadas feitas no Instagram geraram a maior parte dos leads em perfil de pessoa física, já que a base da rede é majoritariamente B2C. O comprador B2B real, do canal Horeca e varejo, não está sendo impactado da forma correta por esse canal.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">6.2 — O reposicionamento da proposta</h3>
+    <p>O piloto do LinkedIn não deve ser tratado como "mais uma rede de posts institucionais de RH". A proposta da Soul Branding estrutura o canal como uma ferramenta de performance B2B, voltada a atingir diretamente os compradores do canal Horeca e varejo, com linguagem, formatos e segmentação pensados para decisão de compra, não para vitrine institucional.</p>
+    <blockquote><p>"O LinkedIn da Brinox não é sobre RH. É sobre colocar a marca na frente de quem decide a compra B2B." — Direcionamento estratégico do piloto</p></blockquote>
+  </div>
+</section>
+
+<!-- 07 OPERAÇÃO -->
+<section id="operacao">
+  <div class="container">
+    <span class="sec-num">Seção 07 · Interfaces operacionais</span>
+    <h2>Como a Soul Branding se encaixa na operação.</h2>
+
+    <h3 style="margin-bottom:1rem;">7.1 — Interface com o e-commerce interno</h3>
+    <p>O time interno de e-commerce da Brinox já executa campanhas com foco em conversão, hoje na proporção de 20% do esforço total, enquanto a agência concentra 80% em posicionamento de marca. A Soul Branding atua fornecendo os assets criativos necessários para que o time de e-commerce mantenha a unidade de identidade visual nas campanhas de conversão, somando ao trabalho que já existe internamente, sem disputar território.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">7.2 — Fluxo de aprovação ágil</h3>
+    <p>O cliente lida com agenda apertada e baixa disponibilidade de tempo para acompanhar processos operacionais longos. A Soul Branding desenha um fluxo de briefing e aprovação dinâmico, que demande o mínimo esforço possível do lado do cliente: etapas claras, poucos pontos de validação e comunicação objetiva.</p>
+
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem;">7.3 — Influenciadores e UGC</h3>
+    <p>As negociações financeiras e a gestão direta de influenciadores e parcerias continuam sendo conduzidas internamente pela equipe da Brinox. O papel da Soul Branding se concentra no direcionamento criativo, na roteirização e no desdobramento dos conteúdos gerados por esses parceiros, sem entrar na contratação ou negociação comercial dessas ações.</p>
+  </div>
+</section>
+
+<!-- 08 PERGUNTAS -->
+<section id="perguntas">
+  <div class="container">
+    <span class="sec-num">Seção 08 · Pontos a alinhar antes da proposta final</span>
+    <h2>Perguntas para fechar o desenho da proposta.</h2>
+    <p style="margin-bottom:2rem;">Para refinar precificação e estratégia de mídia com precisão, a Soul Branding propõe alinhar estes quatro pontos com o time da Brinox antes da entrega final.</p>
+
+    <div class="perguntas">
+      <div class="pergunta">
+        <div class="pergunta-num">01</div>
+        <div class="pergunta-content">
+          <h3>Distribuição da verba de mídia paga</h3>
+          <p>Dos R$ 45.000,00 mensais totais, qual a divisão pretendida entre Brinox e Coza? Existe meta pré-estabelecida de divisão entre Google/YouTube e Meta/TikTok?</p>
+        </div>
+      </div>
+      <div class="pergunta">
+        <div class="pergunta-num">02</div>
+        <div class="pergunta-content">
+          <h3>Volume de demandas (peças e publicações)</h3>
+          <p>Para dimensionar a equipe de criação e motion, qual é a expectativa ou histórico de volume mensal de publicações no feed/stories e de desdobramentos para o e-commerce?</p>
+        </div>
+      </div>
+      <div class="pergunta">
+        <div class="pergunta-num">03</div>
+        <div class="pergunta-content">
+          <h3>Acesso a materiais e captação</h3>
+          <p>A agência receberá pacotes de fotos e vídeos brutos dos produtos, gerados pelo time interno ou pela agência de branding, para edição, composições em IA e desdobramentos digitais? Com qual frequência esses materiais são atualizados?</p>
+        </div>
+      </div>
+      <div class="pergunta">
+        <div class="pergunta-num">04</div>
+        <div class="pergunta-content">
+          <h3>Rotina de alinhamento</h3>
+          <p>Pensando no formato boutique e próximo: qual a periodicidade ideal para reuniões táticas (semanal ou quinzenal) e para apresentação de resultados (mensal)?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 PRÓXIMOS PASSOS -->
+<section id="proximos">
+  <div class="container">
+    <span class="sec-num">Seção 09 · Próximos passos</span>
+    <h2>O que destrava a proposta final.</h2>
+    <p style="margin-bottom:2rem;">Três ações conduzem do escopo consolidado até a proposta comercial completa, dentro do prazo definido pelo cliente.</p>
+    <div class="passos">
+      <div class="passo"><div class="passo-num">01</div><div class="passo-content"><h3>Envio das perguntas de alinhamento</h3><p>Encaminhar os quatro pontos da Seção 08 ao time da Brinox para fechar as lacunas de verba, volume e materiais de captação.</p></div></div>
+      <div class="passo"><div class="passo-num">02</div><div class="passo-content"><h3>Precificação dos cenários</h3><p>Estruturar os valores e condições comerciais para os formatos de 6 e 12 meses, já com a cotação do LinkedIn B2B apresentada em separado.</p></div></div>
+      <div class="passo"><div class="passo-num">03</div><div class="passo-content"><h3>Envio dentro do prazo</h3><p>Entregar a proposta até o fim deste mês, garantindo lugar na triagem de finalistas da primeira semana de agosto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSÃO -->
+<section id="conclusao">
+  <div class="container" style="text-align:center;">
+    <div class="conclusao-num">SB</div>
+    <div class="conclusao-title">Soul Branding</div>
+    <p style="max-width:600px; margin:0 auto 2rem; color:#666; font-size:15px;">
+      Mais do que um fornecedor de peças, a proposta da Soul Branding para Brinox e Coza nasce de uma escuta atenta: proximidade real, fluxo ágil e dedicação proporcional ao que cada marca precisa.
+    </p>
+    <div class="anchor-phrase" style="text-align:left; max-width:700px; margin:0 auto 2rem;">
+      <p>Parceria de verdade não é discurso. É estar perto, decidir rápido e entregar com consistência.</p>
+    </div>
+    <div class="footer-line">
+      Soul Branding para Brinox & Coza · 2026 · Documento comercial confidencial
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
